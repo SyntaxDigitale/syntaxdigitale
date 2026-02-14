@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syntax Digitale — Arquitectura Digital de Lujo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #1a1a1a;
+            --charcoal-light: #252525;
+            --champagne: #F7E7CE;
+            --gold: #C5A059;
+            --off-white: #F5F5F0;
+            --text-muted: #B0A99F;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--charcoal);
+            color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--champagne);
+            letter-spacing: 1px;
+        }
+
+        .cta-nav {
+            background: linear-gradient(135deg, var(--gold), #D4AF6A);
+            color: var(--charcoal);
+            padding: 0.75rem 2rem;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(197, 160, 89, 0.2);
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(197, 160, 89, 0.35);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 5rem;
+            background: linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 600;
+            color: var(--champagne);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), #D4AF6A);
+            color: var(--charcoal);
+            padding: 1.2rem 3rem;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 30px rgba(197, 160, 89, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(197, 160, 89, 0.4);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            color: var(--champagne);
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--charcoal-light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .gallery-item {
+            background: var(--charcoal);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(197, 160, 89, 0.2);
+            border-color: rgba(197, 160, 89, 0.3);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(197, 160, 89, 0.1), transparent);
+        }
+
+        .gallery-content {
+            padding: 2rem;
+        }
+
+        .gallery-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--champagne);
+            margin-bottom: 0.75rem;
+        }
+
+        .gallery-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            background: var(--charcoal);
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .pillar {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--charcoal-light);
+            border-radius: 24px;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--champagne));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .pillar:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pillar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(197, 160, 89, 0.15);
+        }
+
+        .pillar-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(197, 160, 89, 0.3));
+        }
+
+        .pillar h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--champagne);
+            margin-bottom: 1rem;
+        }
+
+        .pillar p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(180deg, var(--charcoal-light) 0%, var(--charcoal) 100%);
+            text-align: center;
+            padding: 8rem 5%;
+        }
+
+        .contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--champagne);
+            margin-bottom: 2rem;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            padding: 4rem 5%;
+            border-top: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--champagne);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .footer-tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .footer-info {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .cta-nav {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 6rem 5% 4rem;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .gallery-grid,
+            .pillars {
+                gap: 2rem;
+            }
+
+            .contact {
+                padding: 5rem 5%;
+            }
+        }
+
+        /* Smooth Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">Syntax Digitale</div>
+            <a href="https://wa.me/50769455291?text=Hola%20Syntax%20Digitale,%20estoy%20interesado%20en%20elevar%20la%20presencia%20digital%20de%20mi%20negocio.%20¿Podríamos%20conversar?" class="cta-nav">Conversemos</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Arquitectura Digital<br>para Negocios con Visión</h1>
+            <p class="hero-subtitle">En Syntax Digitale construimos su presencia en la red con la elegancia y rapidez que su marca merece.</p>
+            <a href="https://wa.me/50769455291?text=Hola%20Syntax%20Digitale,%20quiero%20conocer%20más%20sobre%20sus%20servicios%20de%20diseño%20web%20premium.%20¿Cuándo%20podemos%20agendar%20una%20consultoría?" class="cta-primary">Iniciar Proyecto</a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="portfolio">
+        <h2 class="section-title">The Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <div class="gallery-image">I</div>
+                <div class="gallery-content">
+                    <h3>Identidad Corporativa</h3>
+                    <p>Diseño de marca completo para empresas que buscan destacar con sofisticación y coherencia visual en cada punto de contacto.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item reveal">
+                <div class="gallery-image">II</div>
+                <div class="gallery-content">
+                    <h3>E-Commerce de Lujo</h3>
+                    <p>Plataformas de venta online que convierten visitantes en clientes leales, con experiencias de compra memorables y fluidas.</p>
+                </div>
+            </div>
+
+            <div class="gallery-item reveal">
+                <div class="gallery-image">III</div>
+                <div class="gallery-content">
+                    <h3>Websites Premium</h3>
+                    <p>Sitios web que no solo informan, sino que inspiran. Diseñados para marcas que entienden que su presencia digital es su mejor vendedor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy" id="filosofia">
+        <h2 class="section-title">Nuestra Filosofía</h2>
+        <div class="pillars">
+            <div class="pillar reveal">
+                <div class="pillar-icon">✦</div>
+                <h3>Calidad Artesanal</h3>
+                <p>Cada proyecto es único. No usamos plantillas genéricas. Diseñamos soluciones a medida que reflejan la esencia y ambiciones de su marca.</p>
+            </div>
+
+            <div class="pillar reveal">
+                <div class="pillar-icon">⚡</div>
+                <h3>Entrega Express</h3>
+                <p>Entendemos el valor del tiempo. Nuestro proceso optimizado garantiza resultados excepcionales sin sacrificar plazos de entrega.</p>
+            </div>
+
+            <div class="pillar reveal">
+                <div class="pillar-icon">♥</div>
+                <h3>Diseño Humano</h3>
+                <p>La tecnología al servicio de las personas. Creamos experiencias digitales que conectan emocionalmente y convierten usuarios en embajadores.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <h2>¿Listo para transformar su presencia digital?</h2>
+        <p>Conversemos sobre cómo podemos llevar su marca al siguiente nivel con diseño que inspira y funciona.</p>
+        <a href="https://wa.me/50769455291?text=Hola%20Syntax%20Digitale,%20me%20gustaría%20solicitar%20una%20consultoría%20para%20discutir%20mi%20proyecto%20digital.%20¿Cuál%20sería%20el%20siguiente%20paso?" class="cta-primary">Agendar Consultoría</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Syntax Digitale</div>
+            <p class="footer-tagline">Impulsando el comercio de Panamá con distinción.</p>
+            <div class="footer-info">
+                <p>+507 6945-5291 | syntaxdigitale@gmail.com</p>
+                <p style="margin-top: 1rem; font-size: 0.85rem;">© 2026 Syntax Digitale. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scroll Reveal Animation
+        const reveals = document.querySelectorAll('.reveal');
+        
+        function checkReveal() {
+            const windowHeight = window.innerHeight;
+            const revealPoint = 100;
+            
+            reveals.forEach(reveal => {
+                const revealTop = reveal.getBoundingClientRect().top;
+                
+                if (revealTop < windowHeight - revealPoint) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', checkReveal);
+        checkReveal(); // Check on load
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
